@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:title="@string/inscripciones_titulo" app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/cd_volver" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView style="@style/Club.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView android:id="@+id/tvNombreCampeonatoInscripcion"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceTitleLarge" android:textStyle="bold"
+                        tools:text="Copa Apertura 2026" />
+
+                    <TextView style="@style/Club.Seccion"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/hint_equipo_elegir" />
+
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvEquiposDisponibles"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_equipo" />
+
+                    <TextView android:id="@+id/tvSinEquiposDisponibles"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/equipos_vacio"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:visibility="gone" />
+
+                    <TextView style="@style/Club.Seccion"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Equipos ya inscritos" />
+
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvEquiposInscritos"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_inscripcion" />
+
+                    <TextView android:id="@+id/tvInscripcionesVacio"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/inscripciones_vacio"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnConfirmarInscripcion"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_margin="16dp" app:cornerRadius="12dp"
+        android:textStyle="bold" android:text="@string/inscribir_equipo" />
+</LinearLayout>

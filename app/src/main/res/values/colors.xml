@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta de Colores Deportivo Oscuro (Estilo FIFA / OneFootball / FotMob) -->
+<resources>
+    <!-- Color Principal: Verde Eléctrico -->
+    <color name="club_primary">#39D98A</color>
+    <color name="club_on_primary">#101820</color>
+    <color name="club_primary_container">#1A3D2A</color>
+    <color name="club_on_primary_container">#39D98A</color>
+
+    <!-- Secundario (Acento verde claro) -->
+    <color name="club_secondary">#39D98A</color>
+    <color name="club_on_secondary">#101820</color>
+    <color name="club_secondary_container">#1A3D2A</color>
+    <color name="club_on_secondary_container">#39D98A</color>
+
+    <!-- Superficies y Fondos -->
+    <color name="club_background">#101820</color>
+    <color name="club_on_background">#FFFFFF</color>
+    <color name="club_surface">#182630</color>
+    <color name="club_on_surface">#FFFFFF</color>
+
+    <color name="club_surface_variant">#223340</color>
+    <color name="club_on_surface_variant">#8B9AA5</color>
+    <color name="club_surface_container">#182630</color>
+
+    <!-- Contornos y Bordes -->
+    <color name="club_outline">#2E4050</color>
+    <color name="club_outline_variant">#1E2D38</color>
+
+    <!-- Estados de Error -->
+    <color name="club_error">#FF5252</color>
+    <color name="club_on_error">#101820</color>
+    <color name="club_error_container">#421A1A</color>
+    <color name="club_on_error_container">#FF8A8A</color>
+</resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:title="Plantilla del Equipo" app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/cd_volver" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Card de resumen del equipo -->
+            <com.google.android.material.card.MaterialCardView style="@style/Club.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+
+                    <com.google.android.material.imageview.ShapeableImageView android:id="@+id/ivLogoEquipoPlantilla"
+                        android:layout_width="56dp" android:layout_height="56dp"
+                        android:background="?attr/colorSurfaceVariant"
+                        android:scaleType="centerCrop" android:src="@drawable/ic_escudo"
+                        app:shapeAppearanceOverlay="@style/Club.Avatar" />
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp" android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView android:id="@+id/tvNombreEquipoPlantilla"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceTitleLarge" android:textStyle="bold"
+                            tools:text="Deportivo Los Rayos FC" />
+                        <TextView android:id="@+id/tvDelegadoPlantilla"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            tools:text="Delegada: Rosa Mendoza" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sección Agregar Jugador a la Plantilla -->
+            <TextView style="@style/Club.Seccion"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Agregar Jugador a la Plantilla" />
+
+            <com.google.android.material.card.MaterialCardView style="@style/Club.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilBuscarJugadorPlantilla"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="@string/hint_buscar_persona" app:startIconDrawable="@drawable/ic_search">
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etBuscarJugadorPlantilla"
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="text" android:imeOptions="actionSearch" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvJugadoresDisponibles"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_persona" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilDorsal"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:hint="Dorsal (# Camiseta)">
+                            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etDorsal"
+                                android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:inputType="number" android:maxLength="2" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btnAgregarAEquipo"
+                            android:layout_width="wrap_content" android:layout_height="56dp"
+                            android:layout_marginStart="12dp" app:cornerRadius="12dp"
+                            android:textStyle="bold" android:text="Agregar" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Lista de Jugadores de la Plantilla -->
+            <TextView style="@style/Club.Seccion"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Plantilla de Jugadores Inscritos" />
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPlantillaJugadores"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_plantilla_jugador" />
+
+            <TextView android:id="@+id/tvPlantillaVacia"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:gravity="center"
+                android:text="Este equipo aún no tiene jugadores en su plantilla"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
